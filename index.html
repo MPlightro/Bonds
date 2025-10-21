@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chemical Bonds — Covalent · Ionic · Metallic</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#4fd1c5;--muted:#9aa4b2;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071024 0%, #081224 50%);color:#e6eef6}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(6px)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7c5cff);display:grid;place-items:center;font-weight:700}
+    nav{display:flex;gap:10px}
+    a.navlink{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600}
+    a.navlink.active{color:var(--accent);background:var(--glass)}
+    main{padding:28px;max-width:1100px;margin:20px auto}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:6px 0 0 0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:8px}
+    .toc{display:flex;flex-direction:column;gap:8px}
+    .topic{display:flex;gap:10px;align-items:center}
+    .badge{width:8px;height:8px;border-radius:99px;background:var(--accent)}
+
+    section.content{margin-top:18px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .bond-type{padding:14px;border-radius:12px}
+    .bond-type h3{margin:0 0 8px 0}
+    .diagram{height:160px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);display:grid;place-items:center}
+
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    td,th{padding:8px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left}
+    .compare-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+    footer{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid3{grid-template-columns:1fr}
+      .compare-grid{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* top-right mini help */
+    .help{position:fixed;right:18px;bottom:18px;background:linear-gradient(180deg,#071124, #0b1728);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+
+    /* quiz */
+    .quiz .question{margin:12px 0}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;background:var(--accent);color:#032026;font-weight:700;border:none;cursor:pointer}
+    .mutebtn{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.03)}
+
+    /* small code box */
+    pre{background:#031426;padding:10px;border-radius:8px;overflow:auto;color:#a6e3e9}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">CB</div>
+      <div>
+        <div style="font-weight:800">Chemical Bonds</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Covalent · Ionic · Metallic — By the boys of Pre-IB 9</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a class="navlink" href="#home">Home</a>
+      <a class="navlink" href="#covalent">Covalent</a>
+      <a class="navlink" href="#ionic">Ionic</a>
+      <a class="navlink" href="#metallic">Metallic</a>
+      <a class="navlink" href="#compare">Compare</a>
+      <a class="navlink" href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="card content" data-route>
+      <div class="hero">
+        <div>
+          <h1>What are chemical bonds?</h1>
+          <p class="lead">Chemical bonds are forces that hold atoms together to form molecules or solids. This small site explains three major types: covalent, ionic, and metallic — with diagrams, properties, and an interactive quiz.</p>
+
+          <div style="margin-top:14px" class="card">
+            <h3>Quick navigation</h3>
+            <div class="toc">
+              <a class="navlink" href="#covalent">Covalent bonds — shared electrons</a>
+              <a class="navlink" href="#ionic">Ionic bonds — transfer of electrons</a>
+              <a class="navlink" href="#metallic">Metallic bonds — electron sea</a>
+            </div>
+          </div>
+
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>At-a-glance</h3>
+            <table>
+              <tr><th>Bond</th><th>How it forms</th></tr>
+              <tr><td>Covalent</td><td>Atoms share electron pairs</td></tr>
+              <tr><td>Ionic</td><td>Electron transfer → ions attract</td></tr>
+              <tr><td>Metallic</td><td>Delocalized electrons in a lattice</td></tr>
+            </table>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px">Tip: use the navigation links or press keys 1–6 (see help) to jump around.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="covalent" class="card content" data-route hidden>
+      <h2>Covalent Bonds</h2>
+      <p class="lead">Covalent bonds form when two atoms share one or more pairs of electrons to achieve stable electron configurations (often octets). Covalent bonding is typical for nonmetals.</p>
+      <div class="grid3">
+        <div class="bond-type card">
+          <h3>How it forms</h3>
+          <p>Overlapping atomic orbitals share electrons. Single, double, and triple bonds correspond to 1, 2, or 3 shared pairs.</p>
+        </div>
+        <div class="bond-type card">
+          <h3>Properties</h3>
+          <ul>
+            <li>Low melting/boiling points (molecular)</li>
+            <li>Poor electrical conductivity as solids</li>
+            <li>Can be polar or nonpolar</li>
+          </ul>
+        </div>
+        <div class="bond-type card">
+          <h3>Examples</h3>
+          <p>H<sub>2</sub>, O<sub>2</sub>, N<sub>2</sub>, CH<sub>4</sub>, H<sub>2</sub>O (polar covalent)</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:14px">Electron-pair diagram (water)</h3>
+      <div class="diagram card" aria-hidden="false">
+        <!-- simple SVG showing O with two H and lone pairs -->
+        <svg width="100%" height="140" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+          <defs><style>text{fill:#e6eef6;font-family:inherit;font-weight:700}</style></defs>
+          <circle cx="160" cy="70" r="28" fill="#21516a" />
+          <text x="152" y="77">O</text>
+          <circle cx="80" cy="30" r="16" fill="#143d4b" /><text x="73" y="36">H</text>
+          <circle cx="240" cy="30" r="16" fill="#143d4b" /><text x="233" y="36">H</text>
+          <line x1="110" y1="40" x2="140" y2="60" stroke="#9fdbe6" stroke-width="4" stroke-linecap="round"/>
+          <line x1="200" y1="60" x2="230" y2="40" stroke="#9fdbe6" stroke-width="4" stroke-linecap="round"/>
+          <!-- lone pairs -->
+          <circle cx="182" cy="58" r="4" fill="#9aa4b2"/>
+          <circle cx="196" cy="66" r="4" fill="#9aa4b2"/>
+          <circle cx="142" cy="58" r="4" fill="#9aa4b2"/>
+          <circle cx="128" cy="66" r="4" fill="#9aa4b2"/>
+        </svg>
+      </div>
+
+      <h3>Polarity</h3>
+      <p>When atoms in a covalent bond differ in electronegativity, the shared electrons are pulled closer to the more electronegative atom, creating a dipole (partial charges).</p>
+    </section>
+
+    <section id="ionic" class="card content" data-route hidden>
+      <h2>Ionic Bonds</h2>
+      <p class="lead">Ionic bonds form when one atom (usually a metal) transfers one or more electrons to another (nonmetal), creating positively and negatively charged ions that attract each other electrostatically.</p>
+
+      <div class="grid3">
+        <div class="bond-type card">
+          <h3>How it forms</h3>
+          <p>Electron transfer — metals lose electrons (cations), nonmetals gain electrons (anions). The result is an ionic lattice.</p>
+        </div>
+        <div class="bond-type card">
+          <h3>Properties</h3>
+          <ul>
+            <li>High melting and boiling points</li>
+            <li>Conduct electricity when molten or dissolved in water</li>
+            <li>Often soluble in polar solvents</li>
+          </ul>
+        </div>
+        <div class="bond-type card">
+          <h3>Examples</h3>
+          <p>NaCl, MgO, CaF<sub>2</sub></p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:12px">Lattice illustration (NaCl)</h3>
+      <div class="diagram card">
+        <svg viewBox="0 0 200 120" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="transparent"></rect>
+          <!-- grid of alternating ions -->
+          <g font-weight="700">
+            <circle cx="40" cy="40" r="14" fill="#e86f3c" />
+            <text x="36" y="45">Na+</text>
+            <circle cx="80" cy="40" r="14" fill="#3cb1e6" />
+            <text x="74" y="45">Cl-</text>
+
+            <circle cx="40" cy="80" r="14" fill="#3cb1e6" />
+            <text x="34" y="85">Cl-</text>
+            <circle cx="80" cy="80" r="14" fill="#e86f3c" />
+            <text x="76" y="85">Na+</text>
+          </g>
+        </svg>
+      </div>
+
+      <h3>Conductivity</h3>
+      <p>Ionic solids don't conduct electricity because ions are fixed in the lattice. When melted or dissolved, ions move freely and conductivity appears.</p>
+    </section>
+
+    <section id="metallic" class="card content" data-route hidden>
+      <h2>Metallic Bonds</h2>
+      <p class="lead">Metallic bonding occurs in metals where valence electrons are delocalized across a lattice of positive metal ions — often described as an "electron sea" that allows metals to conduct heat and electricity and to deform (malleable).</p>
+
+      <div class="grid3">
+        <div class="bond-type card">
+          <h3>How it forms</h3>
+          <p>Atoms in a metal release valence electrons into a shared pool. Positive metal ions are held together by the electrostatic attraction to this sea of electrons.</p>
+        </div>
+        <div class="bond-type card">
+          <h3>Properties</h3>
+          <ul>
+            <li>High electrical and thermal conductivity</li>
+            <li>Malleable and ductile</li>
+            <li>Lustrous (shiny) surface</li>
+          </ul>
+        </div>
+        <div class="bond-type card">
+          <h3>Examples</h3>
+          <p>Fe, Cu, Al, Au — metallic bonding in pure metals and alloys</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:12px">Electron sea sketch</h3>
+      <div class="diagram card">
+        <svg viewBox="0 0 320 120" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <!-- metal ions -->
+            <circle cx="50" cy="60" r="14" fill="#e1a95b" />
+            <text x="44" y="65">Fe</text>
+            <circle cx="120" cy="30" r="14" fill="#e1a95b" />
+            <text x="116" y="35">Cu</text>
+            <circle cx="190" cy="60" r="14" fill="#e1a95b" />
+            <text x="186" y="65">Al</text>
+            <circle cx="260" cy="30" r="14" fill="#e1a95b" />
+            <text x="256" y="35">Au</text>
+            <!-- delocalized electrons -->
+            <g fill="#9fdbe6" opacity="0.9">
+              <circle cx="80" cy="80" r="4" />
+              <circle cx="100" cy="50" r="4" />
+              <circle cx="140" cy="70" r="4" />
+              <circle cx="220" cy="45" r="4" />
+              <circle cx="240" cy="80" r="4" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="compare" class="card content" data-route hidden>
+      <h2>Compare the three bond types</h2>
+      <div class="compare-grid">
+        <div class="card">
+          <h3>Covalent</h3>
+          <p>Shared electrons, molecular solids, directional bonds.</p>
+        </div>
+        <div class="card">
+          <h3>Ionic</h3>
+          <p>Electron transfer, crystalline lattices, nondirectional (electrostatic) attraction.</p>
+        </div>
+        <div class="card">
+          <h3>Metallic</h3>
+          <p>Delocalized electrons, conductive, malleable and ductile.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:12px">Quick reference table</h3>
+      <table>
+        <tr><th>Feature</th><th>Covalent</th><th>Ionic</th><th>Metallic</th></tr>
+        <tr><td>Typical elements</td><td>Nonmetals</td><td>Metal + Nonmetal</td><td>Metals</td></tr>
+        <tr><td>Electrical conductivity</td><td>Poor (solid)</td><td>Only when molten/solution</td><td>Excellent</td></tr>
+        <tr><td>Strength</td><td>Varies (molecular weak, network strong)</td><td>High lattice energy</td><td>Variable, often strong</td></tr>
+      </table>
+    </section>
+
+    <section id="quiz" class="card content" data-route hidden>
+      <h2>Quick quiz — test yourself</h2>
+      <p class="lead">Choose the best answer. Scoring appears below.</p>
+
+      <div class="quiz card">
+        <div class="question" data-index="0">
+          <div><strong>1.</strong> Which bond type is best described as "electron sea"?</div>
+          <label><input type="radio" name="q0" value="a"> Covalent</label><br>
+          <label><input type="radio" name="q0" value="b"> Ionic</label><br>
+          <label><input type="radio" name="q0" value="c"> Metallic</label>
+        </div>
+
+        <div class="question" data-index="1">
+          <div><strong>2.</strong> Which form conducts electricity only when molten or dissolved?</div>
+          <label><input type="radio" name="q1" value="a"> Metallic solids</label><br>
+          <label><input type="radio" name="q1" value="b"> Ionic compounds</label><br>
+          <label><input type="radio" name="q1" value="c"> Covalent molecules</label>
+        </div>
+
+        <div class="question" data-index="2">
+          <div><strong>3.</strong> Which bond commonly forms between nonmetals?</div>
+          <label><input type="radio" name="q2" value="a"> Ionic</label><br>
+          <label><input type="radio" name="q2" value="b"> Covalent</label><br>
+          <label><input type="radio" name="q2" value="c"> Metallic</label>
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="btn" id="submitQuiz">Submit answers</button>
+          <button class="mutebtn" id="resetQuiz">Reset</button>
+        </div>
+
+        <div id="quizResult" style="margin-top:12px;color:var(--muted)"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // simple hash routing
+    const routes = ['home','covalent','ionic','metallic','compare','quiz'];
+    function showRoute(name){
+      document.querySelectorAll('[data-route]').forEach(s=>s.hidden=true);
+      const el = document.getElementById(name);
+      if(el) el.hidden = false;
+      document.querySelectorAll('a.navlink').forEach(a=>a.classList.remove('active'));
+      const active = document.querySelector('a[href="#'+name+'"]'); if(active) active.classList.add('active');
+    }
+    function handleHash(){
+      const h = location.hash.replace('#','') || 'home';
+      const route = routes.includes(h) ? h : 'home';
+      showRoute(route);
+    }
+    window.addEventListener('hashchange', handleHash);
+    handleHash();
+
+    // keyboard shortcuts
+    window.addEventListener('keydown', (e)=>{
+      if(e.key>='1' && e.key<='6'){
+        const idx = parseInt(e.key)-1; location.hash = '#'+routes[idx];
+      }
+    });
+
+    // quiz logic
+    const answers = ['c','b','b'];
+    document.getElementById('submitQuiz').addEventListener('click', ()=>{
+      let score=0; for(let i=0;i<answers.length;i++){ const sel = document.querySelector('input[name="q'+i+'"]:checked'); if(sel && sel.value===answers[i]) score++; }
+      const result = document.getElementById('quizResult'); result.textContent = `You scored ${score} out of ${answers.length}.`;
+    });
+    document.getElementById('resetQuiz').addEventListener('click', ()=>{
+      document.querySelectorAll('.quiz input[type=radio]').forEach(i=>i.checked=false);
+      document.getElementById('quizResult').textContent='';
+    });
+  </script>
+</body>
+</html>
